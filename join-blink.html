@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Join the BLINK fandom — Become part of the BLACKPINK community and celebrate the legacy.">
+  <title>BLACKPINK — Join BLINK</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-logo">BLACKPINK</div>
+    <div class="loader-bar"></div>
+  </div>
+
+  <!-- Scroll Progress -->
+  <div id="scroll-progress"></div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Navigation (Desktop) -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a href="index.html" class="nav-logo">BLACK<span class="logo-accent">PINK</span></a>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Beranda</a></li>
+        <li><a href="members.html" class="nav-link">Members</a></li>
+        <li><a href="discography.html" class="nav-link">Discography</a></li>
+        <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+        <li><a href="join-blink.html" class="nav-link active">Join BLINK</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" onclick="ThemeManager.toggle()" aria-label="Toggle dark mode">
+          <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="page-header-overlay"></div>
+    <div class="page-header-content">
+      <h1 class="page-header-title">JOIN <span style="color:var(--accent);">BLINK</span></h1>
+      <p class="page-header-desc">Welcome to the family</p>
+    </div>
+  </section>
+
+  <!-- Welcome Section -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title reveal">WELCOME, <span class="accent-text">BLINK</span></h2>
+      <p class="section-subtitle reveal">
+        You're about to become part of something special. The BLINK family is a global community 
+        united by love for BLACKPINK's music, artistry, and spirit.
+      </p>
+
+      <!-- Why Become a BLINK -->
+      <div class="reasons-grid stagger-children reveal" style="max-width:700px; margin:0 auto;">
+        <div class="reason-item">
+          <div class="reason-number">&#9825;</div>
+          <div class="reason-text"><strong>Incredible Music</strong> — Experience chart-topping hits and genre-defying artistry.</div>
+        </div>
+        <div class="reason-item">
+          <div class="reason-number">&#9825;</div>
+          <div class="reason-text"><strong>Global Community</strong> — Connect with millions of BLINKs from around the world.</div>
+        </div>
+        <div class="reason-item">
+          <div class="reason-number">&#9825;</div>
+          <div class="reason-text"><strong>Empowering Messages</strong> — Be inspired by confidence, resilience, and authenticity.</div>
+        </div>
+        <div class="reason-item">
+          <div class="reason-number">&#9825;</div>
+          <div class="reason-text"><strong>Unforgettable Performances</strong> — Witness shows that redefine what live performance means.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fandom Values -->
+  <section class="section section-alt">
+    <div class="container">
+      <h2 class="section-title reveal">BLINK <span class="accent-text">VALUES</span></h2>
+      <p class="section-subtitle reveal">What makes our community special</p>
+
+      <div class="values-grid stagger-children reveal">
+        <div class="value-card">
+          <div class="value-icon" style="font-size:2rem;">&#10084;</div>
+          <h3 class="value-title">Love</h3>
+          <p class="value-desc">Spread positivity and support for BLACKPINK and fellow BLINKs everywhere.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon" style="font-size:2rem;">&#10024;</div>
+          <h3 class="value-title">Respect</h3>
+          <p class="value-desc">Celebrate diversity and treat everyone with kindness, both in fandom and beyond.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon" style="font-size:2rem;">&#9733;</div>
+          <h3 class="value-title">Passion</h3>
+          <p class="value-desc">Share your enthusiasm for BLACKPINK's music, artistry, and journey with the world.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Checklist -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title reveal">BLINK <span class="accent-text">CHECKLIST</span></h2>
+      <p class="section-subtitle reveal">How well do you know BLACKPINK? Check all that apply!</p>
+
+      <div class="join-form-card reveal">
+        <div id="checklist-container">
+          <div class="form-check-group" style="flex-direction:column; gap:10px;">
+            <label class="form-check" onclick="this.classList.toggle('selected')">
+              <input type="checkbox" value="1"> I know all 4 members by name
+            </label>
+            <label class="form-check" onclick="this.classList.toggle('selected')">
+              <input type="checkbox" value="2"> I can sing along to DDU-DU DDU-DU
+            </label>
+            <label class="form-check" onclick="this.classList.toggle('selected')">
+              <input type="checkbox" value="3"> I've watched at least one BLACKPINK concert
+            </label>
+            <label class="form-check" onclick="this.classList.toggle('selected')">
+              <input type="checkbox" value="4"> My bias is one of the four members
+            </label>
+            <label class="form-check" onclick="this.classList.toggle('selected')">
+              <input type="checkbox" value="5"> I know the meaning of "BLINK"
+            </label>
+            <label class="form-check" onclick="this.classList.toggle('selected')">
+              <input type="checkbox" value="6"> I follow BLACKPINK on social media
+            </label>
+          </div>
+          <div style="margin-top:20px; text-align:center;">
+            <button class="btn btn-primary" onclick="JoinBlinkModule.checkChecklist()">Check My Score</button>
+          </div>
+          <div id="checklist-result" style="margin-top:16px; text-align:center; display:none;">
+            <p style="font-size:1.2rem; font-weight:600;"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Join Form -->
+  <section class="section section-alt">
+    <div class="container">
+      <h2 class="section-title reveal">REGISTER YOUR <span class="accent-text">BLINK NAME</span></h2>
+      <p class="section-subtitle reveal">Create your BLINK identity — no data is sent to any server.</p>
+
+      <div class="join-form-card reveal" id="join-form-card">
+        <form id="blink-form" onsubmit="return false;">
+          <div class="form-group">
+            <label class="form-label" for="blink-name">Your Name / Nickname</label>
+            <input type="text" id="blink-name" class="form-input" placeholder="Enter your BLINK name..." required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Favorite Member</label>
+            <div class="form-check-group" id="member-select">
+              <label class="form-check" onclick="selectRadio(this, 'member-select')">
+                <input type="radio" name="member" value="Jisoo"> Jisoo
+              </label>
+              <label class="form-check" onclick="selectRadio(this, 'member-select')">
+                <input type="radio" name="member" value="Jennie"> Jennie
+              </label>
+              <label class="form-check" onclick="selectRadio(this, 'member-select')">
+                <input type="radio" name="member" value="Rosé"> Rosé
+              </label>
+              <label class="form-check" onclick="selectRadio(this, 'member-select')">
+                <input type="radio" name="member" value="Lisa"> Lisa
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Favorite Era / Release</label>
+            <select class="form-select" id="blink-era">
+              <option value="">Select your favorite era...</option>
+              <option value="square-one">SQUARE ONE (2016)</option>
+              <option value="square-two">SQUARE TWO (2016)</option>
+              <option value="as-if-its-your-last">As If It's Your Last (2017)</option>
+              <option value="square-up">SQUARE UP (2018)</option>
+              <option value="kill-this-love">KILL THIS LOVE (2019)</option>
+              <option value="the-album">THE ALBUM (2020)</option>
+              <option value="pink-venom">Pink Venom (2022)</option>
+              <option value="born-pink">BORN PINK (2022)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">What do you love most about BLACKPINK?</label>
+            <input type="text" id="blink-love" class="form-input" placeholder="Their music, fashion, energy...">
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;" onclick="JoinBlinkModule.submitForm()">
+            Join the BLINK Family
+          </button>
+        </form>
+
+        <div id="success-message" style="display:none;">
+          <div class="success-message">
+            <div class="success-icon">&#10003;</div>
+            <h3 class="success-title">Welcome to BLINK!</h3>
+            <p class="success-text">You're now officially part of the BLINK family. 
+            Your love for BLACKPINK has been recorded locally on this device.</p>
+            <div id="blink-profile" style="margin-top:24px; padding:24px; background:var(--bg-tertiary); border-radius:12px; text-align:left;">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <span class="nav-logo" style="color: var(--text-primary);">BLACK<span class="logo-accent">PINK</span></span>
+          <p class="footer-desc">A fan-made tribute site dedicated to celebrating BLACKPINK and the BLINK fandom.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Navigate</h4>
+          <a href="index.html">Beranda</a>
+          <a href="members.html">Members</a>
+          <a href="discography.html">Discography</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="join-blink.html">Join BLINK</a>
+        </div>
+        <div class="footer-links">
+          <h4>Members</h4>
+          <a href="members.html">Jisoo</a>
+          <a href="members.html">Jennie</a>
+          <a href="members.html">Rosé</a>
+          <a href="members.html">Lisa</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 BLACKPINK Fan Site. Made with love by BLINKs. Not affiliated with YG Entertainment.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bottom Navigation (Mobile) -->
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <div class="bottom-nav-inner">
+      <a href="index.html" class="bottom-nav-item" aria-label="Home">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </a>
+      <a href="members.html" class="bottom-nav-item" aria-label="Members">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Members</span>
+      </a>
+      <a href="gallery.html" class="bottom-nav-item" aria-label="Gallery">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>Gallery</span>
+      </a>
+      <div class="bottom-nav-item bottom-nav-more" aria-label="More options">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+        <span>More</span>
+        <div class="bottom-nav-more-panel">
+          <a href="discography.html" class="bottom-nav-more-link">
+            <svg viewBox="0 0 24 24"><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="15.5" r="2.5"/><path d="M8 17V5l12-2v12"/></svg>
+            Discography
+          </a>
+          <a href="join-blink.html" class="bottom-nav-more-link active">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            Join BLINK
+          </a>
+          <button class="bottom-nav-more-link" onclick="ThemeManager.toggle()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span class="theme-text">Dark Mode</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- Scripts -->
+  <script src="js/theme.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/music.js"></script>
+  <script>
+    /* --- Join BLINK Module (inline for this page) --- */
+    const JoinBlinkModule = (() => {
+      function checkChecklist() {
+        const checkboxes = document.querySelectorAll('#checklist-container input[type="checkbox"]');
+        let count = 0;
+        checkboxes.forEach(cb => { if (cb.checked) count++; });
+
+        const result = document.getElementById('checklist-result');
+        result.style.display = 'block';
+        const p = result.querySelector('p');
+
+        if (count <= 2) {
+          p.textContent = 'You checked ' + count + '/6 — Welcome, new BLINK!';
+        } else if (count <= 4) {
+          p.textContent = 'You checked ' + count + '/6 — Nice! You\'re a true BLINK!';
+        } else {
+          p.textContent = 'You checked ' + count + '/6 — Ultimate BLINK detected!';
+        }
+      }
+
+      function submitForm() {
+        const name = document.getElementById('blink-name').value.trim();
+        if (!name) {
+          ToastManager.show('Please enter your BLINK name!');
+          return;
+        }
+
+        const member = document.querySelector('input[name="member"]:checked');
+        const era = document.getElementById('blink-era').value;
+        const love = document.getElementById('blink-love').value.trim();
+
+        const profile = { name, member: member ? member.value : 'All members', era: era || 'All eras', love: love || 'Everything!' };
+        localStorage.setItem('bp-blink-profile', JSON.stringify(profile));
+
+        document.getElementById('blink-form').style.display = 'none';
+        document.getElementById('success-message').style.display = 'block';
+
+        document.getElementById('blink-profile').innerHTML =
+          '<p style="margin-bottom:12px; font-weight:600;">Your BLINK Profile:</p>' +
+          '<p style="margin-bottom:6px; color:var(--text-secondary);">Name: <strong style="color:var(--text-primary);">' + profile.name + '</strong></p>' +
+          '<p style="margin-bottom:6px; color:var(--text-secondary);">Bias: <strong style="color:var(--text-primary);">' + profile.member + '</strong></p>' +
+          '<p style="margin-bottom:6px; color:var(--text-secondary);">Favorite Era: <strong style="color:var(--text-primary);">' + profile.era + '</strong></p>' +
+          '<p style="color:var(--text-secondary);">Love: <strong style="color:var(--text-primary);">' + profile.love + '</strong></p>';
+
+        ToastManager.show('Welcome to BLINK, ' + name + '!');
+      }
+
+      return { checkChecklist, submitForm };
+    })();
+
+    function selectRadio(label, groupId) {
+      const group = document.getElementById(groupId);
+      group.querySelectorAll('.form-check').forEach(c => c.classList.remove('selected'));
+      label.classList.add('selected');
+    }
+  </script>
+
+</body>
+</html>
