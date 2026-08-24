@@ -167,7 +167,9 @@ const DiscographyModule = (() => {
           <img src="${album.image}" 
                alt="${album.title} - BLACKPINK" 
                loading="lazy"
-               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               data-fallback-color="${album.color}"
+               data-fallback-text="${album.title}"
+               onerror="handleImageError(this, '${album.color}', '${album.title}')"
           />
           <div class="placeholder-img" style="display:none; background: linear-gradient(135deg, ${album.color}44, ${album.color}22);">
             <div style="text-align:center;">
@@ -242,7 +244,8 @@ const DiscographyModule = (() => {
           <img src="${album.image}" 
                alt="${album.title}" 
                style="width:100%; height:100%; object-fit:cover;"
-               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               data-fallback-color="${album.color}"
+               onerror="handleImageError(this, '${album.color}', '${album.title}')"
           />
           <div class="placeholder-img" style="display:none; background: linear-gradient(135deg, ${album.color}44, ${album.color}22); font-size:3rem; width:100%; height:100%;">
             🎵

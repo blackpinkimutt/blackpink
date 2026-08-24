@@ -4,22 +4,22 @@
 
 const GalleryModule = (() => {
   const galleryItems = [
-    { id: 1, title: 'Concert Performance', category: 'Performance', image: 'assets/images/gallery/g1.jpg', color: '#e91e63' },
-    { id: 2, title: 'Music Video Set', category: 'Music', image: 'assets/images/gallery/g2.jpg', color: '#ff4081' },
-    { id: 3, title: 'Jisoo Portrait', category: 'Members', image: 'assets/images/gallery/g3.jpg', color: '#ff6b9d' },
-    { id: 4, title: 'Award Ceremony', category: 'Moments', image: 'assets/images/gallery/g4.jpg', color: '#f48fb1' },
-    { id: 5, title: 'Stage Performance', category: 'Performance', image: 'assets/images/gallery/g5.jpg', color: '#ec407a' },
-    { id: 6, title: 'Jennie Solo', category: 'Members', image: 'assets/images/gallery/g6.jpg', color: '#ff4081' },
-    { id: 7, title: 'Behind The Scenes', category: 'Moments', image: 'assets/images/gallery/g7.jpg', color: '#d81b60' },
-    { id: 8, title: 'Dance Practice', category: 'Performance', image: 'assets/images/gallery/g8.jpg', color: '#c2185b' },
-    { id: 9, title: 'Album Concept', category: 'Music', image: 'assets/images/gallery/g9.jpg', color: '#ad1457' },
-    { id: 10, title: 'Rosé Guitar', category: 'Members', image: 'assets/images/gallery/g10.jpg', color: '#f48fb1' },
-    { id: 11, title: 'Lisa Dance', category: 'Members', image: 'assets/images/gallery/g11.jpg', color: '#e91e63' },
-    { id: 12, title: 'World Tour', category: 'Performance', image: 'assets/images/gallery/g12.jpg', color: '#ff1744' },
-    { id: 13, title: 'Red Carpet', category: 'Moments', image: 'assets/images/gallery/g13.jpg', color: '#d500f9' },
-    { id: 14, title: 'Recording Studio', category: 'Music', image: 'assets/images/gallery/g14.jpg', color: '#880e4f' },
-    { id: 15, title: 'Fan Meeting', category: 'Moments', image: 'assets/images/gallery/g15.jpg', color: '#ff6b9d' },
-    { id: 16, title: 'Choreography', category: 'Performance', image: 'assets/images/gallery/g16.jpg', color: '#f50057' }
+    { id: 1, title: 'Bangkok Concert', category: 'Performance', image: 'assets/images/gallery/g1.jpg', color: '#e91e63' },
+    { id: 2, title: 'UNICEF Walking Festival', category: 'Moments', image: 'assets/images/gallery/g2.jpg', color: '#ff4081' },
+    { id: 3, title: 'Pink Carpet Event', category: 'Moments', image: 'assets/images/gallery/g3.jpg', color: '#ff6b9d' },
+    { id: 4, title: 'Amsterdam Concert', category: 'Performance', image: 'assets/images/gallery/g4.jpg', color: '#f48fb1' },
+    { id: 5, title: 'Born Pink Tour LA', category: 'Performance', image: 'assets/images/gallery/g5.jpg', color: '#ec407a' },
+    { id: 6, title: 'The Show 2024', category: 'Performance', image: 'assets/images/gallery/g6.jpg', color: '#ff4081' },
+    { id: 7, title: 'Korea Music Festival', category: 'Performance', image: 'assets/images/gallery/g7.jpg', color: '#d81b60' },
+    { id: 8, title: 'Lisa - Bulgari Event', category: 'Members', image: 'assets/images/gallery/g8.jpg', color: '#c2185b' },
+    { id: 9, title: 'Jennie Portrait', category: 'Members', image: 'assets/images/gallery/g9.jpg', color: '#ad1457' },
+    { id: 10, title: 'Jisoo at KBS Radio', category: 'Members', image: 'assets/images/gallery/g10.jpg', color: '#f48fb1' },
+    { id: 11, title: 'Rosé at Rimowa Event', category: 'Members', image: 'assets/images/gallery/g11.jpg', color: '#e91e63' },
+    { id: 12, title: 'Jisoo at Cartier Event', category: 'Moments', image: 'assets/images/gallery/g12.jpg', color: '#ff1744' },
+    { id: 13, title: 'Lisa Manoban', category: 'Members', image: 'assets/images/gallery/g13.jpg', color: '#d500f9' },
+    { id: 14, title: 'Jennie - November 2023', category: 'Members', image: 'assets/images/gallery/g14.jpg', color: '#880e4f' },
+    { id: 15, title: 'Rosé Fan Signing', category: 'Moments', image: 'assets/images/gallery/g15.jpg', color: '#ff6b9d' },
+    { id: 16, title: 'Lisa Airport Departure', category: 'Moments', image: 'assets/images/gallery/g16.jpg', color: '#f50057' }
   ];
 
   let currentFilter = 'All';
@@ -56,7 +56,9 @@ const GalleryModule = (() => {
         <img src="${item.image}" 
              alt="${item.title}" 
              loading="lazy"
-             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+             data-fallback-color="${item.color}"
+             data-fallback-text="${item.title}"
+             onerror="handleImageError(this, '${item.color}', '${item.title}')"
         />
         <div class="placeholder-img" style="display:none; background: linear-gradient(135deg, ${item.color}44, ${item.color}22);">
           <div style="text-align:center;">
@@ -149,8 +151,9 @@ const GalleryModule = (() => {
       content.innerHTML = `
         <img src="${item.image}" 
              alt="${item.title}"
-             onerror="this.style.display='none'; this.insertAdjacentHTML('afterend', '<div class=\\'placeholder-img\\' style=\\'display:flex; width:600px; height:400px; background:linear-gradient(135deg, ${item.color}44, ${item.color}22); border-radius:8px;\\'>📷 ${item.title}</div>');"
+             onerror="handleImageError(this, '${item.color}', '${item.title}')"
         />
+        <div class="placeholder-img" style="display:none; width:600px; height:400px; background:linear-gradient(135deg, ${item.color}44, ${item.color}22); border-radius:8px; align-items:center; justify-content:center; color:rgba(255,255,255,0.7); font-size:1.2rem;">${item.title}</div>
       `;
     }
 

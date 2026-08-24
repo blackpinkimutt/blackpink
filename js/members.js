@@ -93,7 +93,9 @@ const MembersModule = (() => {
           <img src="${member.image}" 
                alt="${member.name} - ${member.position}" 
                loading="lazy"
-               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               data-fallback-color="${member.color}"
+               data-fallback-text="${member.name}"
+               onerror="handleImageError(this, '${member.color}', '${member.name}')"
           />
           <div class="placeholder-img" style="display:none; background: linear-gradient(135deg, ${member.color}33, ${member.color}11);">
             ${member.name.charAt(0)}
@@ -143,7 +145,9 @@ const MembersModule = (() => {
           <img src="${member.image}" 
                alt="${member.name}" 
                loading="lazy"
-               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               data-fallback-color="${member.color}"
+               data-fallback-text="${member.name}"
+               onerror="handleImageError(this, '${member.color}', '${member.name}')"
           />
           <div class="placeholder-img" style="display:none; background: linear-gradient(135deg, ${member.color}44, ${member.color}22); font-size:5rem;">
             ${member.name.charAt(0)}
